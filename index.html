@@ -1,1 +1,303 @@
-enejj
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAKO FINDS</title>
+    <script src="index.html"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            purple: '#a855f7',
+                            emerald: '#10b981',
+                            darkBg: '#090d16',
+                            cardBg: '#131c2e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .modal { display: none; }
+        .modal.active { display: flex; }
+        select {
+            background-repeat: no-repeat; background-position: right 8px center;
+            -webkit-appearance: none; appearance: none;
+        }
+        .price-tag {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+        .tag-categorie-flash {
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .tag-vendeur-flash {
+            background: rgba(251, 146, 60, 0.15);
+            color: #fb923c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .tag-staff-flash {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px -5px rgba(168, 85, 247, 0.2);
+        }
+        .dark select { background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>"); }
+    </style>
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-900 dark:bg-[#090d16] dark:text-gray-100 transition-colors duration-300">
+
+    <!-- POP-UP D'ACCUEIL (WELCOME MODAL) -->
+    <div id="welcome-modal" class="modal fixed inset-0 bg-black/85 backdrop-blur-md items-center justify-center z-50 p-4 active">
+        <div class="bg-white dark:bg-[#131c2e] p-8 rounded-3xl max-w-md w-full text-center relative border border-purple-500/40 shadow-2xl animate-fade-in">
+            
+            <div class="w-16 h-16 bg-gradient-to-tr from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-orange-500/30">
+                <i class="fa-solid fa-gift text-3xl text-black"></i>
+            </div>
+
+            <h3 class="text-2xl font-black text-gray-900 dark:text-white mb-2">Offre de Bienvenue ! 🎁</h3>
+            
+            <p class="text-sm text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                Inscris-toi dès maintenant avec notre lien exclusif pour débloquer <strong class="text-emerald-400 font-extrabold">300$ de coupons</strong> et bénéficier de <strong class="text-purple-400 font-extrabold">-20% sur toutes tes livraisons</strong> !
+            </p>
+
+            <a href="https://www.bbdbuyeu.com/register?inviteCode=TNEiuS" target="_blank" onclick="closeWelcomeModal()" class="block w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black py-4 rounded-xl transition-all shadow-lg shadow-emerald-500/30 text-center uppercase tracking-wider text-sm mb-3">
+                Profiter des 300$ + -20%
+            </a>
+
+            <button onclick="closeWelcomeModal()" class="text-xs text-gray-500 hover:text-gray-300 font-bold uppercase transition-colors tracking-widest">
+                Continuer vers le site
+            </button>
+        </div>
+    </div>
+
+    <header class="bg-white/80 dark:bg-[#131c2e]/80 backdrop-blur-md p-4 flex flex-col md:flex-row justify-between items-center border-b border-gray-200 dark:border-gray-800/80 sticky top-0 z-40 gap-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+            <div class="text-center sm:text-left">
+                <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-purple-500 to-emerald-400 bg-clip-text text-transparent uppercase">NAKO FINDS</span>
+                <span class="text-[10px] text-emerald-400 font-bold tracking-widest uppercase block">Sélection Exclusive BbdBuy</span>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <a href="https://discord.gg/jM2czmdRH" target="_blank" class="w-10 h-10 bg-[#5865F2] rounded-xl flex items-center justify-center text-white text-xl hover:scale-110 hover:shadow-indigo-500/50 transition-all shadow-md" title="Discord">
+                    <i class="fa-brands fa-discord"></i>
+                </a>
+                <a href="#" target="_blank" class="w-10 h-10 bg-black rounded-xl flex items-center justify-center text-white text-xl border border-gray-800 hover:scale-110 transition-all shadow-md" title="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="https://www.bbdbuyeu.com/register?inviteCode=TNEiuS" target="_blank" class="w-10 h-10 bg-[#ff9900] rounded-xl flex flex-col items-center justify-center text-black font-extrabold text-[9px] leading-tight hover:scale-110 transition-all shadow-md" title="S'inscrire">
+                    <span>BBD</span><span class="bg-black text-[#ff9900] px-0.5 rounded-[2px]">BUY</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-center md:justify-end">
+            <input type="text" id="search" placeholder="Rechercher..." class="bg-gray-100 dark:bg-[#090d16] text-sm border border-gray-300 dark:border-gray-700/60 rounded-xl px-4 py-2 w-full sm:w-44 focus:ring-2 focus:ring-purple-500 outline-none transition-all">
+            
+            <select id="filter-staff" class="bg-gray-100 dark:bg-[#090d16] text-xs border border-gray-300 dark:border-gray-700/60 rounded-xl px-3 py-2 outline-none">
+                <option value="tous">Tous les articles</option>
+                <option value="staff">Acheté par le Staff</option>
+            </select>
+
+            <select id="filter-vendeur" class="bg-gray-100 dark:bg-[#090d16] text-xs border border-gray-300 dark:border-gray-700/60 rounded-xl px-3 py-2 outline-none">
+                <option value="tous">Vendeurs</option>
+                <option value="ccoo">CCOO</option>
+                <option value="jhy">JHY</option>
+                <option value="mr q">Mr Q</option>
+                <option value="xinstore">Xinstore</option>
+                <option value="football fire">Football Fire</option>
+                <option value="pjs">PJS</option>
+                <option value="mr k">Mr K</option>
+            </select>
+
+            <select id="filter-categorie" class="bg-gray-100 dark:bg-[#090d16] text-xs border border-gray-300 dark:border-gray-700/60 rounded-xl px-3 py-2 outline-none">
+                <option value="toutes">Catégories</option>
+                <option value="PULL">PULL</option>
+                <option value="BAS">BAS</option>
+                <option value="SHORT">SHORT</option>
+                <option value="CHAUSSURES">CHAUSSURES</option>
+                <option value="ACCESSOIRES">ACCESSOIRES</option>
+                <option value="T-SHIRT">T-SHIRT</option>
+                <option value="MANTEAU">MANTEAU</option>
+            </select>
+
+            <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-gray-200 dark:bg-[#090d16] border border-gray-300 dark:border-gray-700/60 flex items-center justify-center transition-all hover:border-purple-500">
+                <i id="theme-icon" class="text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 min-h-screen">
+        <div id="content-area" class="space-y-12"></div>
+    </main>
+
+    <!-- MODAL PRODUIT -->
+    <div id="product-modal" class="modal fixed inset-0 bg-black/80 backdrop-blur-sm items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-[#131c2e] p-8 rounded-3xl max-w-lg w-full text-center relative border border-gray-200 dark:border-purple-500/30 shadow-2xl">
+            <h3 id="modal-title" class="text-2xl font-black text-gray-900 dark:text-white mb-2"></h3>
+            <p id="modal-meta" class="text-xs text-purple-400 font-bold mb-6 tracking-widest uppercase"></p>
+            
+            <div id="modal-staff-box" class="hidden mb-6 p-4 bg-blue-500/10 border-l-4 border-blue-500 rounded-r-xl text-left flex gap-4 items-center">
+                <div class="bg-[#5865F2] w-10 h-10 rounded-full flex items-center justify-center text-white shrink-0 shadow-lg">
+                    <i class="fa-brands fa-discord"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-black text-blue-400 uppercase tracking-tight">Article vérifié par le Staff</h4>
+                    <p class="text-[11px] text-gray-600 dark:text-gray-300 leading-relaxed mt-0.5">
+                        Rejoins le Discord et mentionne l'équipe pour voir les photos réelles du produit !
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a id="modal-btn-agent" href="#" target="_blank" class="bg-emerald-500 text-white font-extrabold py-3.5 rounded-xl hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/20">Lien Agent BBD</a>
+                <a id="modal-btn-source" href="#" target="_blank" class="bg-gray-100 dark:bg-[#090d16] text-gray-900 dark:text-white font-extrabold py-3.5 rounded-xl border border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-800 transition-all">Lien Source</a>
+            </div>
+            
+            <button onclick="closeProductModal()" class="mt-6 text-xs text-gray-500 hover:text-red-400 font-black uppercase transition-colors tracking-widest">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        function closeWelcomeModal() {
+            document.getElementById('welcome-modal').classList.remove('active');
+        }
+
+        let tousLesProduits = [];
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        function updateThemeIcon() {
+            if (html.classList.contains('dark')) {
+                themeIcon.className = 'fa-solid fa-sun text-yellow-400';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-purple-600';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') html.classList.remove('dark');
+        updateThemeIcon();
+        themeBtn.addEventListener('click', () => { html.classList.toggle('dark'); updateThemeIcon(); });
+
+        fetch('produits.json')
+            .then(res => res.json())
+            .then(data => { 
+                tousLesProduits = data.filter(p => p.categorie && p.categorie.trim() !== ""); 
+                updateGrid(); 
+            })
+            .catch(err => console.error(err));
+
+        function updateGrid() {
+            const search = document.getElementById('search').value.toLowerCase();
+            const staff = document.getElementById('filter-staff').value;
+            const vendor = document.getElementById('filter-vendeur').value.toLowerCase();
+            const cat = document.getElementById('filter-categorie').value.toUpperCase();
+
+            const filtered = tousLesProduits.filter(p => {
+                const itemCat = p.categorie.trim().toUpperCase();
+                const matchSearch = p.nom.toLowerCase().includes(search);
+                const matchStaff = (staff === 'tous') || (p.acheteParStaff === true);
+                const matchVendor = (vendor === 'tous') || (p.vendeur.toLowerCase() === vendor);
+                const matchCat = (cat === 'TOUTES') || (itemCat === cat);
+                return matchSearch && matchStaff && matchVendor && matchCat;
+            });
+            renderGrid(filtered);
+        }
+
+        function renderGrid(produits) {
+            const area = document.getElementById('content-area');
+            area.innerHTML = '';
+            const groups = {};
+            
+            produits.forEach(p => { 
+                const catEnMajuscules = p.categorie.trim().toUpperCase();
+                if(!groups[catEnMajuscules]) groups[catEnMajuscules] = []; 
+                groups[catEnMajuscules].push(p); 
+            });
+
+            for (const name in groups) {
+                const section = document.createElement('section');
+                section.innerHTML = `<h2 class="text-xs font-black mb-4 text-purple-400 uppercase tracking-[0.3em] flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>${name}</h2>`;
+                const grid = document.createElement('div');
+                grid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4";
+
+                groups[name].forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = "product-card bg-white dark:bg-[#131c2e] h-[285px] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800/80 cursor-pointer flex flex-col shadow-sm";
+                    card.onclick = () => openModal(p);
+                    
+                    card.innerHTML = `
+                        <div class="relative aspect-square bg-gray-100 dark:bg-[#090d16] flex items-center justify-center overflow-hidden shrink-0">
+                            <span class="absolute top-2 left-2 price-tag">${p.prix}</span>
+                            <img src="${p.image}" class="w-full h-full object-contain p-2" loading="lazy">
+                        </div>
+                        <div class="p-3 flex-1 flex flex-col justify-between overflow-hidden">
+                            <h4 class="font-bold text-[13px] text-gray-900 dark:text-gray-100 leading-tight line-clamp-2">${p.nom}</h4>
+                            <div class="flex flex-wrap gap-1 mt-auto pt-1">
+                                <span class="tag-categorie-flash">${p.categorie.trim().toUpperCase()}</span>
+                                ${p.vendeur ? `<span class="tag-vendeur-flash">${p.vendeur}</span>` : ''}
+                                ${p.acheteParStaff ? `<span class="tag-staff-flash">Staff</span>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                section.appendChild(grid); area.appendChild(section);
+            }
+        }
+
+        function openModal(p) {
+            document.getElementById('modal-title').innerText = p.nom;
+            document.getElementById('modal-meta').innerText = `${p.categorie.trim().toUpperCase()} • VENDEUR: ${p.vendeur || 'N/A'}`;
+            document.getElementById('modal-btn-agent').href = p.lienAgent;
+            document.getElementById('modal-btn-source').href = p.lienSource;
+            const staffBox = document.getElementById('modal-staff-box');
+            if (p.acheteParStaff) staffBox.classList.remove('hidden'); else staffBox.classList.add('hidden');
+            document.getElementById('product-modal').classList.add('active');
+        }
+
+        function closeProductModal() { document.getElementById('product-modal').classList.remove('active'); }
+
+        document.getElementById('search').addEventListener('input', updateGrid);
+        document.getElementById('filter-staff').addEventListener('change', updateGrid);
+        document.getElementById('filter-vendeur').addEventListener('change', updateGrid);
+        document.getElementById('filter-categorie').addEventListener('change', updateGrid);
+    </script>
+</body>
+</html>
